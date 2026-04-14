@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.canvas.Canvas?>
+
+<AnchorPane styleClass="card-pane" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aismartstudyplanner.controller.AnalyticsController">
+    <children>
+        <ScrollPane fitToWidth="true" style="-fx-padding: 0; -fx-background: transparent; -fx-border-color: transparent; -fx-control-inner-background: transparent" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <VBox spacing="24.0" style="-fx-padding: 24">
+                <!-- Header -->
+                <VBox spacing="8.0">
+                    <Label text="📊 Analytics &amp; Insights" style="-fx-font-size: 26px; -fx-font-weight: 800; -fx-text-fill: #0f172a; -fx-font-family: '-apple-system', 'San Francisco Pro Display', 'BlinkMacSystemFont', sans-serif; -fx-letter-spacing: -0.5" />
+                    <Label text="Track your progress, wellness, &amp; get personalized AI suggestions" style="-fx-font-size: 14px; -fx-text-fill: #94a3b8; -fx-font-weight: 500; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                </VBox>
+
+                <!-- Progress Chart -->
+                <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 16; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 8, 0, 0, 4)">
+                    <Label text="📈 Weekly Progress" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #1f2937; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                    <Canvas fx:id="progressChart" width="700.0" height="180.0" />
+                    <HBox spacing="24.0">
+                        <VBox spacing="6.0">
+                            <Label text="Completion Rate" style="-fx-font-size: 12px; -fx-text-fill: #94a3b8; -fx-font-weight: 600; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                            <Label fx:id="completionRateLabel" text="0/0 (0%)" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #0d9488; -fx-font-family: '-apple-system', 'San Francisco Pro Display', sans-serif" />
+                        </VBox>
+                        <VBox spacing="6.0">
+                            <Label text="Average Daily Study" style="-fx-font-size: 12px; -fx-text-fill: #94a3b8; -fx-font-weight: 600; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                            <Label fx:id="averageTimeLabel" text="0 hrs" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #0d9488; -fx-font-family: '-apple-system', 'San Francisco Pro Display', sans-serif" />
+                        </VBox>
+                        <VBox spacing="6.0">
+                            <Label text="Study Streak" style="-fx-font-size: 12px; -fx-text-fill: #94a3b8; -fx-font-weight: 600; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                            <Label fx:id="studyStreakLabel" text="0 days" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #0d9488; -fx-font-family: '-apple-system', 'San Francisco Pro Display', sans-serif" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Mental Wellness -->
+                <VBox spacing="12.0" style="-fx-background-color: #f0f8f7; -fx-background-radius: 16; -fx-border-color: #0d9488; -fx-border-width: 2; -fx-border-radius: 16; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.1), 8, 0, 0, 3)">
+                    <Label text="🧠 Mental Wellness Check" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #1f2937; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                    <Label fx:id="mentalWellnessLabel" text="Loading wellness status..." style="-fx-font-size: 14px; -fx-text-fill: #0d9488; -fx-font-weight: 600; -fx-wrap-text: true; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                </VBox>
+
+                <!-- AI Suggestions -->
+                <VBox spacing="12.0">
+                    <Label text="🤖 AI-Powered Suggestions" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #1f2937; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                    <VBox fx:id="suggestionsBox" spacing="10.0" />
+                </VBox>
+
+                <!-- Productive Tools -->
+                <VBox spacing="12.0">
+                    <Label text="⚡ Productivity Tools" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #1f2937; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                    <HBox fx:id="toolsContainer" spacing="16.0" />
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </children>
+</AnchorPane>

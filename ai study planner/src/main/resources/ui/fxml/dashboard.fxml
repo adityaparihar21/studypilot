@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="760.0" prefWidth="1080.0" styleClass="dashboard-root" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aismartstudyplanner.controller.DashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="top-bar">
+            <padding>
+                <Insets top="20" right="24" bottom="20" left="24" />
+            </padding>
+            <children>
+                <VBox>
+                    <children>
+                        <Label text="StudyPilot" styleClass="header-title" />
+                        <Label text="Your personalized study command center" styleClass="header-subtitle" />
+                    </children>
+                </VBox>
+                <Separator orientation="VERTICAL" />
+                <VBox alignment="CENTER_LEFT" spacing="6.0">
+                    <Label text="Points" styleClass="small-secondary" />
+                    <Label fx:id="pointsLabel" text="0" styleClass="stat-label" />
+                </VBox>
+                <VBox alignment="CENTER_LEFT" spacing="6.0">
+                    <Label text="Streak" styleClass="small-secondary" />
+                    <Label fx:id="streakLabel" text="0" styleClass="stat-label" />
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS" />
+                <Label fx:id="digitalClockLabel" text="12:00:00" styleClass="digital-clock" />
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <tabs>
+                <Tab text="📊 Overview">
+                    <AnchorPane styleClass="card-pane">
+                        <children>
+                            <VBox layoutX="24.0" layoutY="24.0" spacing="18.0" AnchorPane.bottomAnchor="24.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="24.0">
+                                <children>
+                                    <VBox spacing="14.0" styleClass="flat-card">
+                                        <Label text="👤 Profile" styleClass="section-title" />
+                                        <HBox spacing="16.0">
+                                            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                <Label text="Name" styleClass="small-secondary" />
+                                                <Label fx:id="profileNameLabel" text="Loading..." styleClass="header-subtitle" />
+                                            </VBox>
+                                            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                <Label text="Email" styleClass="small-secondary" />
+                                                <Label fx:id="profileEmailLabel" text="Loading..." styleClass="header-subtitle" />
+                                            </VBox>
+                                            <VBox spacing="6.0" alignment="CENTER_RIGHT">
+                                                <Label text="Total Tasks" styleClass="small-secondary" />
+                                                <Label fx:id="profileTasksLabel" text="0" styleClass="card-value" />
+                                            </VBox>
+                                        </HBox>
+                                    </VBox>
+                                    <HBox spacing="18.0">
+                                        <VBox styleClass="flat-status" spacing="10.0">
+                                            <Label text="Completed Tasks" styleClass="card-title" />
+                                            <Label fx:id="completedLabel" text="0" styleClass="card-value" />
+                                        </VBox>
+                                        <VBox styleClass="flat-status" spacing="10.0">
+                                            <Label text="Pending Tasks" styleClass="card-title" />
+                                            <Label fx:id="pendingLabel" text="0" styleClass="card-value" />
+                                        </VBox>
+                                        <VBox styleClass="flat-status" spacing="10.0">
+                                            <Label text="Progress" styleClass="card-title" />
+                                            <Label fx:id="progressPercentLabel" text="0%" styleClass="card-value" />
+                                        </VBox>
+                                    </HBox>
+                                    <VBox spacing="12.0" styleClass="flat-progress">
+                                        <Label text="Weekly Productivity" styleClass="card-title" />
+                                        <ProgressBar fx:id="progressBar" prefWidth="920.0" progress="0.0" />
+                                    </VBox>
+                                </children>
+                            </VBox>
+                        </children>
+                    </AnchorPane>
+                </Tab>
+                <Tab text="📝 Task Planner">
+                    <AnchorPane styleClass="card-pane">
+                        <children>
+                            <HBox spacing="18.0" AnchorPane.bottomAnchor="24.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="24.0">
+                                <children>
+                                    <VBox spacing="18.0" prefWidth="380.0" styleClass="panel-card">
+                                        <children>
+                                            <Label text="Subjects" styleClass="section-title" />
+                                            <ListView fx:id="subjectListView" prefHeight="220.0" styleClass="list-card" />
+                                            <HBox spacing="10.0">
+                                                <TextField fx:id="subjectNameField" promptText="New subject" />
+                                                <Button text="Add" onAction="#addSubject" styleClass="primary-button" />
+                                                <Button text="Delete Subject" onAction="#deleteSubject" styleClass="secondary-button" />
+                                            </HBox>
+                                            <Label text="Tasks" styleClass="section-title" />
+                                            <ListView fx:id="taskListView" prefHeight="220.0" styleClass="list-card" />
+                                            <HBox spacing="10.0">
+                                                <Button text="Mark Selected Done" onAction="#markSelectedTaskDone" styleClass="secondary-button" />
+                                                <Button text="Delete Task" onAction="#deleteTask" styleClass="secondary-button" />
+                                                <Button text="Refresh" onAction="#refreshDashboard" styleClass="secondary-button" />
+                                            </HBox>
+                                        </children>
+                                    </VBox>
+                                    <VBox spacing="18.0" prefWidth="580.0" styleClass="create-task-card">
+                                        <children>
+                                            <Label text="Create task" styleClass="section-title" />
+                                            <GridPane hgap="16.0" vgap="14.0">
+                                                <children>
+                                                    <Label text="Task Title" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                    <TextField fx:id="taskTitleField" promptText="Study chapter 4" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                    <Label text="Priority" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                                    <ChoiceBox fx:id="priorityChoiceBox" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                    <Label text="Deadline" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                                    <DatePicker fx:id="taskDeadlinePicker" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                                    <Label text="Status" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                    <ChoiceBox fx:id="statusChoiceBox" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                </children>
+                                            </GridPane>
+                                            <Button text="Add Task" onAction="#addTask" styleClass="secondary-button" />
+                                        </children>
+                                    </VBox>
+                                </children>
+                            </HBox>
+                        </children>
+                    </AnchorPane>
+                </Tab>
+                <Tab text="📈 Progress">
+                    <AnchorPane styleClass="card-pane">
+                        <children>
+                            <VBox spacing="22.0" AnchorPane.bottomAnchor="24.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="24.0">
+                                <children>
+                                    <Label text="Study Progress" styleClass="section-title" />
+                                    <HBox spacing="16.0">
+                                        <VBox styleClass="status-card" spacing="10.0">
+                                            <Label text="Completed" styleClass="card-title" />
+                                            <Label fx:id="completedLabel2" text="0" styleClass="card-value" />
+                                        </VBox>
+                                        <VBox styleClass="status-card" spacing="10.0">
+                                            <Label text="Pending" styleClass="card-title" />
+                                            <Label fx:id="pendingLabel2" text="0" styleClass="card-value" />
+                                        </VBox>
+                                        <VBox styleClass="status-card" spacing="10.0">
+                                            <Label text="Focus Score" styleClass="card-title" />
+                                            <Label fx:id="progressPercentLabel2" text="0%" styleClass="card-value" />
+                                        </VBox>
+                                    </HBox>
+                                    <Label text="Visual Progress" styleClass="section-title" />
+                                    <ProgressBar fx:id="progressBar2" prefWidth="980.0" progress="0.0" />
+                                    <Label text="Use AI insights to complete high-impact tasks first and keep your streak going." styleClass="small-secondary" />
+                                </children>
+                            </VBox>
+                        </children>
+                    </AnchorPane>
+                </Tab>
+                <Tab text="📬 Reminders" fx:id="remindersTabPane">
+                    <fx:include fx:id="remindersRoot" source="reminders.fxml" />
+                </Tab>
+                <Tab text="📊 Analytics" fx:id="analyticsTabPane">
+                    <fx:include source="analytics.fxml" />
+                </Tab>
+                <Tab text="⚙️ Settings">
+                    <AnchorPane styleClass="card-pane">
+                        <children>
+                            <VBox spacing="18.0" AnchorPane.bottomAnchor="24.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="24.0">
+                                <children>
+                                    <Label text="Settings" styleClass="section-title" />
+                                    <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                        <CheckBox fx:id="darkModeToggle" text="Enable dark mode" onAction="#toggleDarkMode" />
+                                    </HBox>
+                                    <Separator />
+                                    <Label text="Reminder center" styleClass="section-title" />
+                                    <GridPane hgap="16.0" vgap="12.0">
+                                        <children>
+                                            <Label text="Task ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                            <TextField fx:id="reminderTaskIdField" promptText="1" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                            <Label text="Date" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                            <DatePicker fx:id="reminderDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                            <Label text="Time" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                            <TextField fx:id="reminderTimeField" promptText="08:30" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                        </children>
+                                    </GridPane>
+                                    <Button text="Save Reminder" onAction="#addReminder" styleClass="secondary-button" />
+                                    <VBox fx:id="remindersBox" spacing="10.0" />
+                                    <Label fx:id="notificationLabel" text="" styleClass="notification-label" />
+                                    <Separator />
+                                    <Button text="Logout" onAction="#logout" styleClass="secondary-button" />
+                                </children>
+                            </VBox>
+                        </children>
+                    </AnchorPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox styleClass="quote-notification" alignment="CENTER" spacing="12.0">
+            <padding>
+                <Insets top="16" right="24" bottom="16" left="24" />
+            </padding>
+            <children>
+                <Label text="💡" styleClass="quote-icon" />
+                <Label fx:id="quoteLabel" text="" styleClass="quote-text" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

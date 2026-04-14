@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="700.0" prefWidth="900.0" styleClass="login-root" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aismartstudyplanner.controller.LoginController">
+    <children>
+        <VBox alignment="CENTER" layoutX="100.0" layoutY="60.0" prefHeight="580.0" prefWidth="700.0" spacing="24.0">
+            <children>
+                <Label text="AI Smart Study Planner" styleClass="title-label" />
+                <Label text="The One For The OG" styleClass="subtitle-label" />
+
+                <HBox alignment="CENTER" spacing="16.0">
+                    <children>
+                        <Button fx:id="loginTabButton" text="Login" onAction="#showLoginPane" styleClass="primary-button" />
+                        <Button fx:id="registerTabButton" text="Register" onAction="#showRegisterPane" styleClass="secondary-button" />
+                    </children>
+                </HBox>
+
+                <VBox fx:id="loginPane" spacing="16.0">
+                    <children>
+                        <GridPane hgap="16.0" vgap="12.0" styleClass="card-pane">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <Label text="Login" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="section-title" />
+                                <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="loginEmailField" promptText="example@mail.com" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <Label text="Password" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <HBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                                    <children>
+                                        <PasswordField fx:id="loginPasswordField" promptText="••••••••" HBox.hgrow="ALWAYS" />
+                                        <TextField fx:id="loginPasswordVisibleField" promptText="password" HBox.hgrow="ALWAYS" visible="false" managed="false" style="-fx-font-family: monospace;" />
+                                        <Button fx:id="loginShowPasswordBtn" text="Show" onAction="#toggleLoginPasswordVisibility" styleClass="secondary-button" />
+                                    </children>
+                                </HBox>
+                                <Button text="Login" onMouseClicked="#loginAction" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="primary-button" />
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="registerPane" spacing="16.0" visible="false" managed="false">
+                    <children>
+                        <GridPane hgap="16.0" vgap="12.0" styleClass="card-pane">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <Label text="Register" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="section-title" />
+                                <Label text="Name" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="registerNameField" promptText="Jane Doe" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <TextField fx:id="registerEmailField" promptText="example@mail.com" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                <Label text="Password" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                <HBox spacing="8.0" GridPane.columnIndex="0" GridPane.rowIndex="6">
+                                    <children>
+                                        <PasswordField fx:id="registerPasswordField" promptText="Create password" HBox.hgrow="ALWAYS" />
+                                        <TextField fx:id="registerPasswordVisibleField" promptText="password" HBox.hgrow="ALWAYS" visible="false" managed="false" style="-fx-font-family: monospace;" />
+                                        <Button fx:id="registerShowPasswordBtn" text="Show" onAction="#toggleRegisterPasswordVisibility" styleClass="secondary-button" />
+                                    </children>
+                                </HBox>
+                                <Button text="Register" onMouseClicked="#registerAction" GridPane.columnIndex="0" GridPane.rowIndex="7" styleClass="secondary-button" />
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+
+                <Label fx:id="notificationLabel" text="" styleClass="notification-label" />
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

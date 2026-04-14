@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane styleClass="card-pane" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aismartstudyplanner.controller.ReminderPageController">
+    <children>
+        <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" spacing="0">
+            <children>
+                <!-- Header -->
+                <VBox spacing="8.0" style="-fx-padding: 24 24 0 24">
+                    <Label text="📝 Remaining Assignments" style="-fx-font-size: 26px; -fx-font-weight: 800; -fx-text-fill: #0f172a; -fx-font-family: '-apple-system', 'San Francisco Pro Display', 'BlinkMacSystemFont', sans-serif; -fx-letter-spacing: -0.5" />
+                    <Label text="Keep track of all your pending tasks by subject" style="-fx-font-size: 14px; -fx-text-fill: #94a3b8; -fx-font-weight: 500; -fx-font-family: '-apple-system', 'San Francisco Pro', sans-serif" />
+                </VBox>
+
+                <!-- Scrollable Content -->
+                <ScrollPane fitToWidth="true" style="-fx-padding: 24; -fx-background: transparent; -fx-border-color: transparent; -fx-control-inner-background: transparent">
+                    <VBox fx:id="remindersContainer" spacing="20.0" style="-fx-padding: 0">
+                    </VBox>
+                </ScrollPane>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

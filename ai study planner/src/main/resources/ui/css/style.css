@@ -1,0 +1,762 @@
+/* ===== iOS-LEVEL TEAL & NAVY THEME WITH SMOOTH TRANSITIONS ===== */
+.root {
+    -fx-font-family: "-apple-system", "San Francisco Pro Display", "BlinkMacSystemFont", "Segoe UI", "Helvetica Neue", sans-serif;
+    -fx-background-color: #f5f7fa;
+    -fx-text-fill: #1f2937;
+    -fx-font-smoothing-type: gray;
+}
+
+.login-root, .dashboard-root {
+    -fx-background-color: #f5f7fa;
+    -fx-transition: -fx-background-color 0.4s ease-in-out;
+}
+
+.title-label {
+    -fx-font-size: 40px;
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 900;
+    -fx-letter-spacing: 0.5;
+    -fx-font-family: "-apple-system", "San Francisco Pro Display Bold", "BlinkMacSystemFont", sans-serif;
+    -fx-transition: -fx-text-fill 0.4s ease-in-out;
+}
+
+.subtitle-label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 400;
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.section-title {
+    -fx-font-size: 22px;
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: 700;
+    -fx-letter-spacing: 0.3;
+    -fx-font-family: "-apple-system", "San Francisco Pro", "Segoe UI", sans-serif;
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.header-title {
+    -fx-font-size: 28px;
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 800;
+    -fx-font-family: "-apple-system", "San Francisco Pro Display", "BlinkMacSystemFont", sans-serif;
+    -fx-letter-spacing: -0.5;
+    -fx-transition: -fx-text-fill 0.4s ease-in-out;
+}
+
+.header-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #94a3b8;
+    -fx-font-weight: 500;
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+    -fx-letter-spacing: 0.2;
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.stat-label {
+    -fx-font-size: 28px;
+    -fx-text-fill: #0d9488;
+    -fx-font-weight: 800;
+    -fx-font-family: "-apple-system", "San Francisco Pro Display", sans-serif;
+    -fx-transition: -fx-text-fill 0.4s ease-in-out;
+}
+
+.card-pane {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 30;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 30;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 14, 0, 0, 8);
+    -fx-transition: -fx-background-color 0.4s ease-in-out, -fx-border-color 0.4s ease-in-out, -fx-effect 0.4s ease-in-out;
+}
+
+.panel-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 28;
+    -fx-border-radius: 28;
+    -fx-padding: 28;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 12, 0, 0, 6);
+    -fx-transition: -fx-background-color 0.4s ease-in-out, -fx-effect 0.4s ease-in-out;
+}
+
+.create-task-card {
+    -fx-background-color: #f0f8f7;
+    -fx-background-radius: 28;
+    -fx-border-radius: 28;
+    -fx-padding: 28;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.02), 6, 0, 0, 2);
+    -fx-transition: -fx-background-color 0.4s ease-in-out, -fx-effect 0.4s ease-in-out;
+}
+
+.status-card {
+    -fx-background-color: linear-gradient(to right, #f0f9f7, #f5fdfc);
+    -fx-background-radius: 24;
+    -fx-border-radius: 24;
+    -fx-padding: 24;
+    -fx-pref-width: 200;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.06), 10, 0, 0, 4);
+    -fx-transition: -fx-background-color 0.4s ease-in-out, -fx-effect 0.4s ease-in-out;
+}
+
+.card-title {
+    -fx-font-size: 13px;
+    -fx-text-fill: #94a3b8;
+    -fx-font-weight: 600;
+    -fx-letter-spacing: 0.4;
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.card-value {
+    -fx-font-size: 36px;
+    -fx-text-fill: #0d9488;
+    -fx-font-weight: 800;
+    -fx-font-family: "-apple-system", "San Francisco Pro Display", "BlinkMacSystemFont", sans-serif;
+    -fx-transition: -fx-text-fill 0.4s ease-in-out;
+}
+
+.progress-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 28;
+    -fx-border-radius: 28;
+    -fx-padding: 28;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 12, 0, 0, 6);
+    -fx-transition: -fx-background-color 0.4s ease-in-out, -fx-effect 0.4s ease-in-out;
+}
+
+/* Flat Design Variants - No Boxes, Minimal Styling */
+.flat-status {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 12;
+    -fx-pref-width: 200;
+    -fx-effect: null;
+    -fx-transition: -fx-background-color 0.4s ease-in-out;
+}
+
+.flat-card {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 16;
+    -fx-effect: null;
+    -fx-transition: -fx-background-color 0.4s ease-in-out;
+}
+
+.flat-progress {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 16;
+    -fx-effect: null;
+    -fx-transition: -fx-background-color 0.4s ease-in-out;
+}
+
+.flat-pane {
+    -fx-background-color: #f5f7fa;
+    -fx-transition: -fx-background-color 0.4s ease-in-out;
+}
+
+.list-card {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-transition: -fx-background-color 0.4s ease-in-out, -fx-border-color 0.4s ease-in-out;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to bottom right, #0d9488, #0a7e70);
+    -fx-text-fill: white;
+    -fx-background-radius: 16;
+    -fx-font-weight: 700;
+    -fx-padding: 14 24 14 24;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.25), 10, 0, 0, 4);
+    -fx-cursor: hand;
+    -fx-font-family: "-apple-system", "San Francisco Pro", "Segoe UI", sans-serif;
+    -fx-transition: -fx-background-color 0.3s ease-in-out, -fx-effect 0.3s ease-in-out, -fx-text-fill 0.3s ease-in-out;
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to bottom right, #0a7e70, #067d74);
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.35), 14, 0, 0, 6);
+}
+
+.secondary-button {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 16;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #0f172a;
+    -fx-padding: 12 22 12 22;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 6, 0, 0, 2);
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+    -fx-transition: -fx-background-color 0.3s ease-in-out, -fx-border-color 0.3s ease-in-out, -fx-effect 0.3s ease-in-out;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #e2e8f0;
+    -fx-border-color: #94a3b8;
+}
+
+.notification-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.top-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 8, 0, 0, 2);
+    -fx-transition: -fx-background-color 0.4s ease-in-out, -fx-border-color 0.4s ease-in-out, -fx-effect 0.4s ease-in-out;
+}
+
+.toggle-checkbox {
+    -fx-font-size: 14px;
+    -fx-text-fill: #1f2937;
+    -fx-font-weight: 600;
+    -fx-font-family: "-apple-system", "San Francisco Pro", "Segoe UI", sans-serif;
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.small-secondary {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.overdue-alert {
+    -fx-background-color: linear-gradient(to right, #fef3c7, #fef08a);
+    -fx-border-color: #f59e0b;
+    -fx-border-width: 2;
+    -fx-text-fill: #78350f;
+    -fx-background-radius: 12;
+    -fx-padding: 14;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.15), 8, 0, 0, 2);
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+    -fx-transition: -fx-background-color 0.4s ease-in-out, -fx-border-color 0.4s ease-in-out, -fx-text-fill 0.4s ease-in-out;
+}
+
+.main-tabs {
+    -fx-font-family: "-apple-system", "San Francisco Pro", "BlinkMacSystemFont", "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-transition: -fx-background-color 0.3s ease-in-out;
+}
+
+TextField, TextArea, PasswordField {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 22;
+    -fx-text-fill: #1f2937;
+    -fx-border-color: #d4e4e2;
+    -fx-border-radius: 22;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+    -fx-font-size: 14px;
+    -fx-font-family: "-apple-system", "SF Mono", "Monaco", "Courier New", monospace;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.02), 2, 0, 0, 1);
+    -fx-transition: -fx-background-color 0.3s ease-in-out, -fx-text-fill 0.3s ease-in-out, -fx-border-color 0.3s ease-in-out;
+}
+}
+
+TextField:focused, TextArea:focused, PasswordField:focused {
+    -fx-border-color: #0d9488;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.2), 8, 0, 0, 4);
+    -fx-transition: -fx-border-color 0.3s ease-in-out;
+}
+
+ChoiceBox {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 22;
+    -fx-text-fill: #1f2937;
+    -fx-border-color: #d4e4e2;
+    -fx-border-radius: 22;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-font-family: "-apple-system", "San Francisco Pro", "Segoe UI", sans-serif;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.02), 2, 0, 0, 1);
+    -fx-transition: -fx-background-color 0.3s ease-in-out, -fx-text-fill 0.3s ease-in-out;
+}
+
+DatePicker {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 22;
+    -fx-text-fill: #1f2937;
+    -fx-border-color: #d4e4e2;
+    -fx-border-radius: 22;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-font-family: "-apple-system", "San Francisco Pro", "Segoe UI", sans-serif;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.02), 2, 0, 0, 1);
+    -fx-transition: -fx-background-color 0.3s ease-in-out, -fx-text-fill 0.3s ease-in-out;
+}
+
+ProgressBar {
+    -fx-accent: #0d9488;
+    -fx-transition: -fx-accent 0.4s ease-in-out;
+}
+
+ListCell {
+    -fx-font-family: "-apple-system", "San Francisco Pro", "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+    -fx-transition: -fx-background-color 0.2s ease-in-out, -fx-text-fill 0.2s ease-in-out;
+}
+
+.tab {
+    -fx-padding: 12 24 12 24;
+    -fx-font-family: "-apple-system", "San Francisco Pro", "Segoe UI", sans-serif;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #64748b;
+    -fx-transition: -fx-background-color 0.3s ease-in-out, -fx-text-fill 0.3s ease-in-out;
+}
+
+.tab:hover {
+    -fx-background-color: #f0f4f8;
+    -fx-text-fill: #0d9488;
+}
+
+.tab:selected {
+    -fx-background-color: #0d9488;
+    -fx-text-fill: #ffffff;
+}
+
+/* ===== DARK MODE ===== */
+.dark-mode,
+.dark-mode .root {
+    -fx-background-color: #0a1428;
+    -fx-text-fill: #e2e8f0;
+}
+
+.dark-mode .login-root,
+.dark-mode .dashboard-root {
+    -fx-background-color: #0a1428;
+}
+
+.dark-mode .card-pane,
+.dark-mode .panel-card,
+.dark-mode .progress-card {
+    -fx-background-color: #1a2744;
+    -fx-border-color: #2d3e5f;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 14, 0, 0, 8);
+}
+
+.dark-mode .status-card {
+    -fx-background-color: linear-gradient(to right, #1a2744, #0f172a);
+    -fx-border-color: #2d3e5f;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0, 0, 4);
+}
+
+.dark-mode .list-card {
+    -fx-background-color: #151c32;
+    -fx-border-color: #2d3e5f;
+}
+
+.dark-mode .title-label,
+.dark-mode .header-title {
+    -fx-text-fill: #f8fafc;
+}
+
+.dark-mode .subtitle-label {
+    -fx-text-fill: #cbd5e1;
+}
+
+.dark-mode .card-title,
+.dark-mode .header-subtitle,
+.dark-mode .small-secondary {
+    -fx-text-fill: #94a3b8;
+}
+
+.dark-mode .section-title {
+    -fx-text-fill: #f1f5f9;
+}
+
+.dark-mode .card-value,
+.dark-mode .stat-label {
+    -fx-text-fill: #2dd4bf;
+}
+
+.dark-mode .primary-button {
+    -fx-background-color: linear-gradient(to bottom right, #0d9488, #14b8a6);
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.3), 12, 0, 0, 6);
+}
+
+.dark-mode .primary-button:hover {
+    -fx-background-color: linear-gradient(to bottom right, #0a7e70, #12a29d);
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.4), 16, 0, 0, 8);
+}
+
+.dark-mode .secondary-button {
+    -fx-background-color: #1a2744;
+    -fx-border-color: #475569;
+    -fx-text-fill: #e2e8f0;
+}
+
+.dark-mode .secondary-button:hover {
+    -fx-background-color: #232d47;
+    -fx-border-color: #64748b;
+}
+
+.dark-mode .toggle-checkbox {
+    -fx-text-fill: #e2e8f0;
+}
+
+.dark-mode .notification-label {
+    -fx-text-fill: #cbd5e1;
+}
+
+.dark-mode .top-bar {
+    -fx-background-color: #1a2744;
+    -fx-border-color: #2d3e5f;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 8, 0, 0, 2);
+}
+
+.dark-mode .overdue-alert {
+    -fx-background-color: linear-gradient(to right, #452c0a, #59400b);
+    -fx-border-color: #d97706;
+    -fx-text-fill: #fcd34d;
+}
+
+.dark-mode ListView {
+    -fx-control-inner-background: #151c32;
+}
+
+.dark-mode .list-cell {
+    -fx-text-fill: #e2e8f0;
+    -fx-background-color: #151c32;
+}
+
+.dark-mode .list-cell:filled:selected:focused,
+.dark-mode .list-cell:filled:selected {
+    -fx-background-color: #2d3e5f;
+    -fx-text-fill: #2dd4bf;
+}
+
+.dark-mode .list-cell:hover {
+    -fx-background-color: #232d47;
+}
+
+.dark-mode TextField,
+.dark-mode TextArea,
+.dark-mode PasswordField {
+    -fx-control-inner-background: #151c32;
+    -fx-text-fill: #e2e8f0;
+    -fx-border-color: #475569;
+    -fx-border-radius: 16;
+    -fx-font-size: 14px;
+}
+
+.dark-mode TextField:focused,
+.dark-mode TextArea:focused,
+.dark-mode PasswordField:focused {
+    -fx-border-color: #0d9488;
+    -fx-border-width: 2;
+}
+
+.dark-mode ChoiceBox {
+    -fx-background-color: #1f2f50;
+    -fx-text-fill: #f8fafc;
+    -fx-border-color: #2d3e5f;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 18;
+    -fx-padding: 10;
+    -fx-font-weight: 700;
+}
+
+.dark-mode ChoiceBox .label {
+    -fx-text-fill: #f8fafc;
+}
+
+.dark-mode ChoiceBox .list-cell {
+    -fx-background-color: #1a2744;
+    -fx-text-fill: #f8fafc;
+}
+
+.dark-mode ChoiceBox .list-cell:filled:selected {
+    -fx-background-color: #0d9488;
+    -fx-text-fill: #ffffff;
+}
+
+.dark-mode DatePicker {
+    -fx-background-color: #151c32;
+    -fx-text-fill: #e2e8f0;
+    -fx-border-radius: 16;
+}
+
+.dark-mode ProgressBar {
+    -fx-accent: #14b8a6;
+}
+
+.dark-mode Tab {
+    -fx-background-color: #1a2744;
+    -fx-text-fill: #cbd5e1;
+    -fx-transition: -fx-background-color 0.3s ease-in-out, -fx-text-fill 0.3s ease-in-out;
+}
+
+.dark-mode Tab:hover {
+    -fx-background-color: #232d47;
+    -fx-text-fill: #0d9488;
+}
+
+.dark-mode Tab:selected {
+    -fx-background-color: #0d9488;
+    -fx-text-fill: #ffffff;
+}
+
+/* Quote Notification Styles */
+.quote-notification {
+    -fx-background-color: linear-gradient(to right, #f0f8f7, #f5fdfc);
+    -fx-border-color: #0d9488;
+    -fx-border-width: 2 0 0 0;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.1), 8, 0, 0, 4);
+    -fx-transition: -fx-background-color 0.4s ease-in-out;
+}
+
+.quote-icon {
+    -fx-font-size: 20px;
+    -fx-text-fill: #0d9488;
+}
+
+.quote-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #1f2937;
+    -fx-font-family: "-apple-system", "San Francisco Pro", "Segoe UI", sans-serif;
+    -fx-font-weight: 500;
+    -fx-wrap-text: true;
+    -fx-text-alignment: LEFT;
+}
+
+.dark-mode .quote-notification {
+    -fx-background-color: linear-gradient(to right, #1a2744, #232d47);
+    -fx-border-color: #0d9488;
+}
+
+.dark-mode .quote-text {
+    -fx-text-fill: #cbd5e1;
+}
+
+/* ===== REMINDER PAGE SPECIFIC STYLES ===== */
+.reminder-task-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 8, 0, 0, 4);
+    -fx-spacing: 10;
+    -fx-transition: -fx-background-color 0.3s ease-in-out, -fx-border-color 0.3s ease-in-out, -fx-effect 0.3s ease-in-out;
+}
+
+.reminder-task-card:hover {
+    -fx-border-color: #0d9488;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.15), 12, 0, 0, 6);
+}
+
+.reminder-task-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #1f2937;
+    -fx-font-family: "-apple-system", "San Francisco Pro", "Segoe UI", sans-serif;
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.reminder-status-badge {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-padding: 6 12;
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+    -fx-border-radius: 12;
+}
+
+.reminder-status-done {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #166534;
+}
+
+.reminder-status-pending {
+    -fx-background-color: #f3e8ff;
+    -fx-text-fill: #5b21b6;
+}
+
+.reminder-priority-high {
+    -fx-background-color: #fee2e2;
+    -fx-background-radius: 12;
+    -fx-padding: 6 12;
+    -fx-text-fill: #7f1d1d;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+}
+
+.reminder-priority-medium {
+    -fx-background-color: #fef3c7;
+    -fx-background-radius: 12;
+    -fx-padding: 6 12;
+    -fx-text-fill: #78350f;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+}
+
+.reminder-priority-low {
+    -fx-background-color: #dbeafe;
+    -fx-background-radius: 12;
+    -fx-padding: 6 12;
+    -fx-text-fill: #1e40af;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-font-family: "-apple-system", "San Francisco Pro", sans-serif;
+}
+
+.reminder-subject-header {
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0d9488;
+    -fx-font-family: "-apple-system", "San Francisco Pro Display", "BlinkMacSystemFont", sans-serif;
+    -fx-letter-spacing: 0.3;
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.reminder-empty-state {
+    -fx-alignment: center;
+    -fx-spacing: 16;
+    -fx-padding: 60;
+}
+
+/* ===== DIGITAL CLOCK STYLES (CASIO WATCH) ===== */
+.digital-clock {
+    -fx-background-color: #1f2937;
+    -fx-background-radius: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-family: "Courier New", "Monaco", "SF Mono", monospace;
+    -fx-font-weight: 700;
+    -fx-padding: 12 20;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.15), 8, 0, 0, 2);
+    -fx-transition: -fx-text-fill 0.3s ease-in-out;
+}
+
+.dark-mode .digital-clock {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #374151;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.2), 10, 0, 0, 4);
+}
+
+.reminder-deadline-overdue {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #7f1d1d;
+    -fx-font-weight: 700;
+}
+
+.reminder-deadline-soon {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+    -fx-font-weight: 700;
+}
+
+.reminder-deadline-safe {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+    -fx-font-weight: 700;
+}
+
+/* Dark Mode Reminder Styles */
+.dark-mode .reminder-task-card {
+    -fx-background-color: #1a2744;
+    -fx-border-color: #2d5a4a;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 6);
+}
+
+.dark-mode .reminder-task-card:hover {
+    -fx-border-color: #2dd4bf;
+    -fx-background-color: #1f2f50;
+    -fx-effect: dropshadow(gaussian, rgba(45, 212, 191, 0.3), 14, 0, 0, 8);
+}
+
+.dark-mode .reminder-task-title {
+    -fx-text-fill: #f0f4f8;
+    -fx-font-weight: 700;
+}
+
+.dark-mode .reminder-subject-header {
+    -fx-text-fill: #2dd4bf;
+    -fx-font-weight: 700;
+}
+
+.dark-mode .reminder-priority-high {
+    -fx-background-color: #7f1d1d;
+    -fx-text-fill: #fecaca;
+    -fx-font-weight: 600;
+}
+
+.dark-mode .reminder-priority-medium {
+    -fx-background-color: #78350f;
+    -fx-text-fill: #fde047;
+    -fx-font-weight: 600;
+}
+
+.dark-mode .reminder-priority-low {
+    -fx-background-color: #1e3a8a;
+    -fx-text-fill: #bfdbfe;
+    -fx-font-weight: 600;
+}
+
+.dark-mode .reminder-status-badge {
+    -fx-text-fill: #f0f4f8;
+    -fx-font-weight: 600;
+}
+
+.dark-mode .reminder-status-done {
+    -fx-background-color: #1d3730;
+    -fx-text-fill: #86efac;
+}
+
+.dark-mode .reminder-status-pending {
+    -fx-background-color: #3b1a5c;
+    -fx-text-fill: #e9d5ff;
+}
+
+.dark-mode .reminder-deadline-overdue {
+    -fx-background-color: #7f1d1d;
+    -fx-text-fill: #fecaca;
+    -fx-font-weight: 700;
+}
+
+.dark-mode .reminder-deadline-soon {
+    -fx-background-color: #78350f;
+    -fx-text-fill: #fde047;
+    -fx-font-weight: 700;
+}
+
+.dark-mode .reminder-deadline-safe {
+    -fx-background-color: #1d3730;
+    -fx-text-fill: #86efac;
+    -fx-font-weight: 700;
+}
